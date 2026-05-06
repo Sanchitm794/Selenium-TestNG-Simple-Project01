@@ -10,11 +10,12 @@ import pages.LoginPage;
 public class LoginTest extends BaseTest {
 
     @Test
-    public void testValidLogin() {
+    public void testValidLogin() throws InterruptedException {
         LoginPage loginPage = new LoginPage(driver);
-        loginPage.enterUsername("admin@yourdomain.com");
-        loginPage.enterPassword("admin123");
+        loginPage.enterUsername("admin@yourstore.com");
+        loginPage.enterPassword("admin");
         loginPage.clickLogin();
+        Thread.sleep(2000);
         System.out.println("Title of the page is : " + driver.getTitle());
         Assert.assertEquals(driver.getTitle(), "Just a moment...");
     }
